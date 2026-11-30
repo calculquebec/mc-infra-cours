@@ -16,3 +16,6 @@ locals {
 
   name = "mech501"
 }
+provider "openstack" {
+  max_retries = 5
+}
