@@ -1,5 +1,16 @@
 terraform {
-  required_version = ">= 1.4.0"
+  required_version = ">= 1.5.7"
+  required_providers {
+    gitlab = {
+      source = "gitlabhq/gitlab"
+    }
+    prettyjson = {
+      source = "graysievert/prettyjson"
+    }
+    openstack = {
+      source  = "terraform-provider-openstack/openstack"
+    }
+  }
 }
 variable "pool" {
   description = "Slurm pool of compute nodes"
@@ -303,17 +314,6 @@ output "accounts" {
 
 output "public_ip" {
   value = module.openstack.public_ip
-}
-
-terraform {
-  required_providers {
-    gitlab = {
-      source = "gitlabhq/gitlab"
-    }
-    prettyjson = {
-      source = "graysievert/prettyjson"
-    }
-  }
 }
 
 locals {
