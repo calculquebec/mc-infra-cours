@@ -12,6 +12,11 @@ terraform {
     }
   }
 }
+
+provider "openstack" {
+  max_retries = 5
+}
+
 variable "pool" {
   description = "Slurm pool of compute nodes"
   default = []
