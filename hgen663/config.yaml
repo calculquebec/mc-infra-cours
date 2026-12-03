@@ -1,0 +1,52 @@
+jupyterhub::jupyterhub_config_hash:
+  SbatchForm:
+    runtime:
+      min: 3.5
+      def: 3.5
+      max: 5.0
+    nprocs:
+      min: 1
+      def: 1
+      max: 8
+    memory:
+      min: 1024
+      max: 30000
+      def: 2048
+
+profile::software_stack::lmod_default_modules:
+  - 'StdEnv/2023'
+  - 'gcc/12.3'
+  - 'r/4.6.1'
+  - 'rstudio-server/4.6'
+  - 'bwa-mem2/2.2.1'
+  - 'samtools/1.20'
+  - 'gatk/4.6.1.0'
+  - 'blat/3.7'
+  - 'blast/2.2.26'
+  - 'bedtools/2.31.0'
+  - 'fasttree/2.2'
+  - 'snpeff/5.2'
+  - 'deepvariant/1.8.0'
+  - 'gffcompare/0.12.6'
+  - 'qualimap/2.3'
+  - 'htslib/1.18'
+  - 'bcftools/1.19'
+  - 'dnmtools/1.4.4'
+
+jupyterhub::kernel::venv::packages:
+  - 'numpy==2.4.2'
+  - 'matplotlib==3.11.1'
+  - 'pandas==3.0.5'
+  - 'cooler==0.10.4'
+  - 'pycoQC==2.5.2'
+  - 'porechop==0.2.4'
+  - 'unicycler==0.4.8'
+  - 'MACS3==3.0.3'
+  - 'idr==2.0.3'
+  - 'deeptools==3.5.6'
+  - 'cooltools==0.7.1'
+  - 'coolpuppy==1.1.0'
+  - 'pareidolia==1.2.0'
+  - 'regtools==0.1.4'
+  - 'snakemake==9.17.1'
+  - 'quast==5.3.0'
