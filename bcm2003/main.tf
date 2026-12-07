@@ -2,7 +2,7 @@ locals {
   custom = {
     nnodes = {
       cpupool = 17
-      login = 2
+      jupyter = 1
     }
     home_size = 75
     project_size = 500
