@@ -16,4 +16,3 @@ locals {
   }
 
   name = "bcm2003"
-}
