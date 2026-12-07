@@ -1,16 +1,19 @@
-jupyterhub::jupyterhub_config_hash:
-  SbatchForm:
-    runtime:
-      min: 3.5
-      def: 3.5
-      max: 5.0
-    nprocs:
-      min: 1
-      def: 1
-      max: 8
-    memory:
-      min: 1024
-      max: 29000
-      def: 2048
+locals {
+  custom = {
+    nnodes = {
+      cpupool = 17
+      login = 2
+    }
+    home_size = 75
+    project_size = 500
+    scratch_size = 3000
 
-profile::slurm::base::suspend_time: 3600
+    user_quotas = {
+      home = "2g"
+      project = "14g"
+      scratch = "80g"
+    }
+  }
+
+  name = "bcm2003"
+}
