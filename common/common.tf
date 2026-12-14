@@ -310,6 +310,9 @@ terraform {
     prettyjson = {
       source = "graysievert/prettyjson"
     }
+    terrakube = {
+      source = "terrakube-io/terrakube"
+    }
   }
 }
 
@@ -403,20 +406,25 @@ resource "terraform_data" "software_file" {
   }
 }
 
-resource "tfe_notification_configuration" "slack" {
-  name             = "slack-infra-notifications-${module.openstack.cluster_name}"
-  enabled          = true
-  destination_type = "slack"
-  url              = var.slack_webhook_url
+# Automatically reads TERRAKUBE_ENDPOINT and TERRAKUBE_TOKEN
+provider "terrakube" {}
 
-  # Select which workspace events trigger notifications
-  triggers = [
-    "run:needs_attention",
-    "run:completed",
-    "run:errored"
-  ]
-
-  workspace_id = var.terrakube_workspace_id
+variable "terrakube_organization_name" {
+  type        = string
+  description = "Name of your Terrakube organization"
+}
+data "terrakube_organization" "org" {
+  name = var.terrakube_organization_name
+}
+resource "terrakube_workspace_notification_configuration" "slack_alerts" {
+  organization_id  = data.terrakube_organization.org.id
+  workspace_id     = var.terrakube_workspace_id
+  name             = "workspace-slack-alerts"
+  channel_type     = "SLACK"
+  destination_url  = var.slack_webhook_url
+  message_style    = "DETAILED"
+  trigger_statuses = ["waitingApproval", "completed", "failed"]
+  active           = true
 }
 
 # Uncomment to register your domain name with CloudFlare
