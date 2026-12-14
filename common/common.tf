@@ -1,14 +1,12 @@
 terraform {
   required_version = ">= 1.4.0"
 }
+
 variable "pool" {
   description = "Slurm pool of compute nodes"
   default = []
 }
-variable "TFC_WORKSPACE_NAME" {
-  type = string
-  default = ""
-}
+
 variable "tfe_token" {
   type = string
   default = ""
@@ -51,9 +49,8 @@ variable "slack_webhook_url" {
   type = string
   default = ""
 }
-data "tfe_workspace" "current" {
-  name         = var.TFC_WORKSPACE_NAME
-  organization = "CalculQuebec"
+variable "terrakube_workspace_id" {
+  type = string
 }
 
 locals {
@@ -248,8 +245,8 @@ locals {
 
   hieradata = yamlencode(merge(
     {
+      "profile::slurm::controller::tfe_workspace" = var.terrakube_workspace_id
       "profile::slurm::controller::tfe_token" =  var.tfe_token
-      "profile::slurm::controller::tfe_workspace" = data.tfe_workspace.current.id
       "cluster_name" = "${local.name}${var.suffix}"
       "prometheus_password" = var.prometheus_password
       "cloud_name" = var.cloud_name
@@ -419,7 +416,7 @@ resource "tfe_notification_configuration" "slack" {
     "run:errored"
   ]
 
-  workspace_id = data.tfe_workspace.current.id
+  workspace_id = var.terrakube_workspace_id
 }
 
 # Uncomment to register your domain name with CloudFlare
