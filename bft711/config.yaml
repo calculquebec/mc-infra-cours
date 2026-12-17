@@ -1,3 +1,4 @@
+profile::base::blacklisted_kernel_modules: ['tls']
 jupyterhub::jupyterhub_config_hash:
   SbatchForm:
     account:
