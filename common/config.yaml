@@ -1,3 +1,5 @@
+profile::base::blacklisted_kernel_modules: ['tls']
+
 magic_castle::site::tags:
   cron:
     - cron
