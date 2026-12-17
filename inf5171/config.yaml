@@ -1,3 +1,4 @@
+profile::base::blacklisted_kernel_modules: ['tls']
 cron::job:
   spawn_nodes:
     command: '/opt/software/slurm/bin/scontrol update node=cpupool[1-15] state=power_up'
