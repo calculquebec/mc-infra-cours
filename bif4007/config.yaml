@@ -1,0 +1,37 @@
+jupyterhub::jupyterhub_config_hash:
+  SbatchForm:
+    memory:
+      min: 1024
+      max: 8192
+      def: 8192
+    nprocs:
+      min: 1
+      def: 1
+      max: 2
+
+profile::software_stack::lmod_default_modules:
+  - 'nextflow/26.04.4'
+  - 'java/17.0.21'
+  - 'fastqc/0.12.1'
+  - 'bbmap/39.06'
+  - 'bowtie2/2.5.4'
+  - 'diamond/2.1.22'
+  - 'minpath/1.6'
+  - 'qiime2/2026.4'
+
+jupyterhub::kernel::venv::packages:
+  - 'graphviz==0.20.3'
+  - 'imbalanced_learn==0.12.4'
+  - 'ipykernel==6.29.5'
+  - 'plotly==5.24.1'
+  - 'randomscm==0.1.2'
+  - 'scikit_bio==0.5.9'
+  - 'scikit_learn==1.5.2'
+  - 'seaborn==0.13.2'
+  - 'ucimlrepo==0.0.7'
+  - 'umap_learn==0.5.7'
+  - 'numpy==1.26.4'
+  - 'pandas==2.2.2'
+  - 'scipy==1.10.1'
+  - 'matplotlib==3.9.2'
+  - 'pyscm_ml==1.1.2'
